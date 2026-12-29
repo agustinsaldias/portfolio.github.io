@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#4b4d4d" />
+
+    <title>Agustin Saldias — Software Engineer &amp; Architect</title>
+    <meta
+      name="description"
+      content="Full stack engineer and software architect with over 20 years in IT. TypeScript, React, Node.js, PostgreSQL and AWS. Mostly in travel, some Web3. Based in Argentina."
+    />
+    <meta name="author" content="Agustin Saldias" />
+
+    <!-- The home page's own head. scripts/pages.ts writes the other pages from this one, replacing
+         the title, descriptions, address and picture.
+
+         https://agustinsaldias.com is substituted at build time — see .env. Open Graph requires
+         absolute URLs, so the origin has to be written out rather than left relative. -->
+    <meta name="robots" content="noindex" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Agustin Saldias" />
+    <meta property="og:title" content="Agustin Saldias — Software Engineer &amp; Architect" />
+    <meta
+      property="og:description"
+      content="Full stack engineer and software architect with over 20 years in IT. TypeScript, React, Node.js, PostgreSQL and AWS. Based in Argentina."
+    />
+    <meta property="og:url" content="https://agustinsaldias.com/" />
+    <meta property="og:image" content="https://agustinsaldias.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A 3D cyberdeck with leather grip and colored keys, showing Agustin Saldias's portfolio on its screen" />
+    <meta property="profile:first_name" content="Agustin" />
+    <meta property="profile:last_name" content="Saldias" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Agustin Saldias — Software Engineer &amp; Architect" />
+    <meta
+      name="twitter:description"
+      content="Full stack engineer and software architect with over 20 years in IT. TypeScript, React, Node.js, PostgreSQL and AWS."
+    />
+    <meta name="twitter:image" content="https://agustinsaldias.com/og.png" />
+
+    <!-- Self-hosted; see src/styles/fonts.css. useDeckReady waits for them. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/doto-900.woff2" crossorigin />
+
+    <!-- The loading cover: the desk with no deck on it yet. Inline so it needs no request.
+         Its opacity stays a hair under 1 on purpose — browsers put off painting what an
+         opaque layer hides, and painting the deck early is the whole point of it. -->
+    <style>
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.999;
+        transition: opacity 400ms ease-out;
+        background: radial-gradient(110% 90% at 50% 0%, #7d7f7e 0%, #5b5d5d 45%, #3b3d3d 100%);
+      }
+      #loading[data-done] {
+        opacity: 0;
+      }
+      /* The same lamp the keys carry. Held back a moment so a fast load never flashes it. */
+      #loading i {
+        width: 44px;
+        height: 3px;
+        border-radius: 2px;
+        background: #e8b969;
+        box-shadow: 0 0 10px rgba(232, 185, 105, 0.6);
+        opacity: 0;
+        animation: loading-lamp 1.2s ease-in-out 350ms infinite;
+      }
+      @keyframes loading-lamp {
+        0%, 100% { opacity: 0.15; }
+        50% { opacity: 1; }
+      }
+      /* The reduced-motion rule in deck.css ends the pulse, so the lamp has to be lit without it. */
+      @media (prefers-reduced-motion: reduce) {
+        #loading i { animation: none; opacity: 1; }
+      }
+      @media print {
+        #loading { display: none; }
+      }
+    </style>
+    <noscript><style>#loading { display: none; }</style></noscript>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Agustin Saldias",
+        "url": "https://agustinsaldias.com/",
+        "jobTitle": "Software Engineer & Solution Architect",
+        "description": "Full stack engineer and software architect with over two decades in IT, from writing the code to designing the systems and leading teams of around 30.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "AR"
+        },
+        "knowsLanguage": ["es", "en"],
+        "knowsAbout": [
+          "TypeScript",
+          "React",
+          "Node.js",
+          "PostgreSQL",
+          "AWS",
+          "Software architecture",
+          "Platform as a Service",
+          "Travel technology"
+        ],
+        "sameAs": [
+          "https://linkedin.com/in/agustinsaldias",
+          "https://agustinsaldias.com"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-1bqOAW55.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-KI6fek11.css">
+  </head>
+  <body>
+    <div id="loading" role="status" aria-label="Loading"><i></i></div>
+    <!-- Inert until the cover lifts, so nothing can be pressed or tabbed to unseen. -->
+    <div id="root" inert></div>
+    <!-- The page's text, for readers without scripts. The build fills it in. -->
+    <noscript data-page></noscript>
+    <!-- Cloudflare Web Analytics, no cookies. Only on the real site, so that local work and tests are
+         not counted. The token is public by design. -->
+    <script>
+      if (location.hostname === 'agustinsaldias.com') {
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.dataset.cfBeacon = '{"token": "ddb2eb41a1ee40208b38d3dc4b58995a"}';
+        document.body.append(s);
+      }
+    </script>
+  </body>
+</html>

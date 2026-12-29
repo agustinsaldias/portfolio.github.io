@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#4b4d4d" />
+
+    <title>Arzion S.R.L. - Agustin Saldias</title>
+    <meta name="description" content="The Argentine company where I spent twelve years. I came in as a developer, kept taking on projects and answering for them, and ended up running the La Plata office. Most of that time went into one client, Regatta Travel Solutions." />
+    <meta name="author" content="Agustin Saldias" />
+
+    <!-- The home page's own head. scripts/pages.ts writes the other pages from this one, replacing
+         the title, descriptions, address and picture.
+
+         https://agustinsaldias.com is substituted at build time — see .env. Open Graph requires
+         absolute URLs, so the origin has to be written out rather than left relative. -->
+    <link rel="canonical" href="https://agustinsaldias.com/work/arzion/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Agustin Saldias" />
+    <meta property="og:title" content="Arzion S.R.L. - Agustin Saldias" />
+    <meta property="og:description" content="The Argentine company where I spent twelve years. I came in as a developer, kept taking on projects and answering for them, and ended up running the La Plata office. Most of that time went into one client, Regatta Travel Solutions." />
+    <meta property="og:url" content="https://agustinsaldias.com/work/arzion/" />
+    <meta property="og:image" content="https://agustinsaldias.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A 3D cyberdeck with leather grip and colored keys, showing Agustin Saldias's portfolio on its screen" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Arzion S.R.L. - Agustin Saldias" />
+    <meta name="twitter:description" content="The Argentine company where I spent twelve years. I came in as a developer, kept taking on projects and answering for them, and ended up running the La Plata office. Most of that time went into one client, Regatta Travel Solutions." />
+    <meta name="twitter:image" content="https://agustinsaldias.com/og.png" />
+
+    <!-- Self-hosted; see src/styles/fonts.css. useDeckReady waits for them. -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/instrument-sans.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/doto-900.woff2" crossorigin />
+
+    <!-- The loading cover: the desk with no deck on it yet. Inline so it needs no request.
+         Its opacity stays a hair under 1 on purpose — browsers put off painting what an
+         opaque layer hides, and painting the deck early is the whole point of it. -->
+    <style>
+      #loading {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.999;
+        transition: opacity 400ms ease-out;
+        background: radial-gradient(110% 90% at 50% 0%, #7d7f7e 0%, #5b5d5d 45%, #3b3d3d 100%);
+      }
+      #loading[data-done] {
+        opacity: 0;
+      }
+      /* The same lamp the keys carry. Held back a moment so a fast load never flashes it. */
+      #loading i {
+        width: 44px;
+        height: 3px;
+        border-radius: 2px;
+        background: #e8b969;
+        box-shadow: 0 0 10px rgba(232, 185, 105, 0.6);
+        opacity: 0;
+        animation: loading-lamp 1.2s ease-in-out 350ms infinite;
+      }
+      @keyframes loading-lamp {
+        0%, 100% { opacity: 0.15; }
+        50% { opacity: 1; }
+      }
+      /* The reduced-motion rule in deck.css ends the pulse, so the lamp has to be lit without it. */
+      @media (prefers-reduced-motion: reduce) {
+        #loading i { animation: none; opacity: 1; }
+      }
+      @media print {
+        #loading { display: none; }
+      }
+    </style>
+    <noscript><style>#loading { display: none; }</style></noscript>
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Agustin Saldias",
+        "url": "https://agustinsaldias.com/",
+        "jobTitle": "Software Engineer & Solution Architect",
+        "description": "Full stack engineer and software architect with over two decades in IT, from writing the code to designing the systems and leading teams of around 30.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "AR"
+        },
+        "knowsLanguage": ["es", "en"],
+        "knowsAbout": [
+          "TypeScript",
+          "React",
+          "Node.js",
+          "PostgreSQL",
+          "AWS",
+          "Software architecture",
+          "Platform as a Service",
+          "Travel technology"
+        ],
+        "sameAs": [
+          "https://linkedin.com/in/agustinsaldias",
+          "https://agustinsaldias.com"
+        ]
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-1bqOAW55.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-KI6fek11.css">
+  </head>
+  <body>
+    <div id="loading" role="status" aria-label="Loading"><i></i></div>
+    <!-- Inert until the cover lifts, so nothing can be pressed or tabbed to unseen. -->
+    <div id="root" inert></div>
+    <!-- The page's text, for readers without scripts. The build fills it in. -->
+    <noscript><h1>Arzion S.R.L.</h1><p>2009 - 2021 · Web Developer &amp; Project Leader</p><p>The Argentine company where I spent twelve years. I came in as a developer, kept taking on projects and answering for them, and ended up running the La Plata office. Most of that time went into one client, Regatta Travel Solutions.</p><ul><li>Developed for several clients, front end and back end.</li><li>Ran the La Plata office as it grew from 5 people to around 30, across design, QA and development.</li><li>Planned the work and its priorities with the clients.</li><li>PHP · JavaScript · jQuery · CSS · MySQL</li></ul><nav><a href="/">Agustin Saldias - Software Engineer &amp; Architect</a> <a href="/contact/">Contact</a> <a href="/work/ujv/">Ultimate Jet Vacations</a> <a href="/work/arz-mallorca/">ARZ Mallorca</a> <a href="/work/partner-lead/">Partner Lead</a> <a href="/work/arzion/">Arzion S.R.L.</a> <a href="/work/regatta/">Regatta Travel Solutions</a> <a href="/work/freelance/">Freelance</a> <a href="/cv/">Timeline 2004–2026</a> <a href="/lab/leather/">Leatherwork</a> <a href="/lab/leather/envelope-wallet/">Envelope wallet</a> <a href="/lab/leather/dyed-bifold/">Blue-green bifold</a> <a href="/lab/leather/tan-bifold/">Tan bifold</a> <a href="/lab/leather/handbag/">Handbag</a> <a href="/lab/leather/pencil-case/">Pencil case</a> <a href="/lab/leather/belt/">Belt</a> <a href="/lab/leather/bracelet/">Bracelet</a> <a href="/lab/miniatures/">Miniatures</a> <a href="/lab/miniatures/kuma/">Kuma, Templar knight</a> <a href="/lab/miniatures/bodybuilder-pikachu/">Bodybuilder Pikachu</a> <a href="/lab/miniatures/tracer/">Tracer</a> <a href="/lab/miniatures/venom-and-carnage/">Venom and Carnage</a> <a href="/lab/miniatures/dracula/">Leslie Nielsen as Dracula</a> <a href="/lab/miniatures/bananas/">Banana fighters</a> <a href="/lab/miniatures/goku/">Goku</a> <a href="/lab/miniatures/grogu/">Grogu</a> <a href="/lab/miniatures/mega-man/">Mega Man</a> <a href="/lab/miniatures/valentino-rossi/">Valentino Rossi</a> <a href="/lab/miniatures/samurai/">Samurai</a> <a href="/lab/miniatures/messi/">Lionel Messi</a> <a href="/lab/miniatures/dragon-keycap/">Shenron keycap</a> <a href="/lab/cad-3d/">CAD and 3D printing</a> <a href="/lab/cad-3d/button-box/">Bluetooth button box</a> <a href="/lab/cad-3d/charger-stand/">Wireless charger stand</a> <a href="/lab/cad-3d/keycaps/">Keycaps</a> <a href="/lab/cad-3d/mixer-part/">Mixer part</a> <a href="/lab/mods/">Mods</a> <a href="/lab/mods/mx518/">Logitech MX518</a> <a href="/colophon/">Colophon</a></nav></noscript>
+    <!-- Cloudflare Web Analytics, no cookies. Only on the real site, so that local work and tests are
+         not counted. The token is public by design. -->
+    <script>
+      if (location.hostname === 'agustinsaldias.com') {
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.dataset.cfBeacon = '{"token": "ddb2eb41a1ee40208b38d3dc4b58995a"}';
+        document.body.append(s);
+      }
+    </script>
+  </body>
+</html>
