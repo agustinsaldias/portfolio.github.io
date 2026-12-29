@@ -121,7 +121,7 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-DmdKMI5t.js"></script>
+    <script type="module" crossorigin src="./assets/index-DN3cRXJx.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CRagGTy_.css">
   </head>
   <body>
@@ -143,5 +143,16 @@
       </p>
       <p>This portfolio needs JavaScript to render its interface.</p>
     </noscript>
+    <!-- Cloudflare Web Analytics, no cookies. Only on the real site, so that local work and tests are
+         not counted. The token is public by design. -->
+    <script>
+      if (location.hostname === 'agustinsaldias.com') {
+        const s = document.createElement('script');
+        s.type = 'module';
+        s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        s.dataset.cfBeacon = '{"token": "ddb2eb41a1ee40208b38d3dc4b58995a"}';
+        document.body.append(s);
+      }
+    </script>
   </body>
 </html>
