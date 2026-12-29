@@ -40,44 +40,8 @@
     <!-- The loading cover: the desk with no deck on it yet. Inline so it needs no request.
          Its opacity stays a hair under 1 on purpose — browsers put off painting what an
          opaque layer hides, and painting the deck early is the whole point of it. -->
-    <style>
-      #loading {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        opacity: 0.999;
-        transition: opacity 400ms ease-out;
-        background: radial-gradient(110% 90% at 50% 0%, #7d7f7e 0%, #5b5d5d 45%, #3b3d3d 100%);
-      }
-      #loading[data-done] {
-        opacity: 0;
-      }
-      /* The same lamp the keys carry. Held back a moment so a fast load never flashes it. */
-      #loading i {
-        width: 44px;
-        height: 3px;
-        border-radius: 2px;
-        background: #e8b969;
-        box-shadow: 0 0 10px rgba(232, 185, 105, 0.6);
-        opacity: 0;
-        animation: loading-lamp 1.2s ease-in-out 350ms infinite;
-      }
-      @keyframes loading-lamp {
-        0%, 100% { opacity: 0.15; }
-        50% { opacity: 1; }
-      }
-      /* The reduced-motion rule in deck.css ends the pulse, so the lamp has to be lit without it. */
-      @media (prefers-reduced-motion: reduce) {
-        #loading i { animation: none; opacity: 1; }
-      }
-      @media print {
-        #loading { display: none; }
-      }
-    </style>
-    <noscript><style>#loading { display: none; }</style></noscript>
+    <style>#loading{z-index:100;opacity:.999;background:radial-gradient(110% 90% at 50% 0,#7d7f7e 0%,#5b5d5d 45%,#3b3d3d 100%);justify-content:center;align-items:center;transition:opacity .4s ease-out;display:flex;position:fixed;inset:0}#loading[data-done]{opacity:0}#loading i{opacity:0;background:#e8b969;border-radius:2px;width:44px;height:3px;animation:1.2s ease-in-out .35s infinite loading-lamp;box-shadow:0 0 10px #e8b96999}@keyframes loading-lamp{0%,to{opacity:.15}50%{opacity:1}}@media (prefers-reduced-motion:reduce){#loading i{opacity:1;animation:none}}@media print{#loading{display:none}}</style>
+    <noscript><style>#loading{display:none}</style></noscript>
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
@@ -110,8 +74,8 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-1bqOAW55.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-KI6fek11.css">
+    <script type="module" crossorigin src="/assets/index-Y6PBo6LS.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-rCZ8Ihtw.css">
   </head>
   <body>
     <div id="loading" role="status" aria-label="Loading"><i></i></div>
